@@ -1,12 +1,26 @@
 
 #include "AudioTools.h"
+#include "AudioTools/AudioCodecs/CodecSBC.h"
+#include "AudioTools/AudioCodecs/CodecAACHelix.h"
+#include "AudioTools/AudioLibs/AudioBoardStream.h"
 #include "BluetoothA2DPSink.h"
+#include "A2DPDecoderSBC.h"
+#include "A2DPDecoderAAC.h"
 
-I2SStream i2s;
-BluetoothA2DPSink a2dp_sink(i2s);
+AudioBoardStream kit(AudioKitEs8388V1);
+BluetoothA2DPSink a2dp_sink(kit);
+
+SBCDecoder sbc_decoder;
+A2DPDecoderSBC a2dp_sbc(sbc_decoder);
+
+AACDecoderHelix aac_decoder;
+A2DPDecoderAAC a2dp_aac(aac_decoder);
 
 void setup(){
-  a2dp_sink.start("MyMusic");  
+  a2dp_sink.add_decoder(a2dp_sbc);
+  a2dp_sink.add_decoder(a2dp_aac);
+  a2dp_sink.set_volume(100);
+  a2dp_sink.start("MyMusic");
 }
 
 void loop(){
