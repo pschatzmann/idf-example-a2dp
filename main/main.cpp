@@ -11,7 +11,7 @@
 // any decoder via add_decoder() replaces the built-in SBC decode path
 // entirely, so SBC (via codec-sbc) is registered alongside AAC to keep
 // working with sources that don't support AAC.
-#define A2DP_CODEC_SUPPORTED (ESP_IDF_VERSION >= ESP_IDF_VERSION_VAL(6, 2, 0))
+#define A2DP_CODEC_SUPPORTED (ESP_IDF_VERSION >= ESP_IDF_VERSION_VAL(6, 1, 0))
 
 #if A2DP_CODEC_SUPPORTED
 #include "AudioTools/AudioCodecs/CodecSBC.h"
